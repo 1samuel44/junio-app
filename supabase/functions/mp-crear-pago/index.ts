@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
             unit_price: Number(order.total),
           },
         ],
-        payer: auth.user.email ? { email: auth.user.email } : undefined,
+        // Sin payer: el cliente entra con su propia cuenta de Mercado Pago (o usuario de prueba)
         external_reference: order.id,
         notification_url: `${SUPABASE_URL}/functions/v1/mp-webhook`,
         back_urls: { success: regreso, pending: regreso, failure: regreso },
